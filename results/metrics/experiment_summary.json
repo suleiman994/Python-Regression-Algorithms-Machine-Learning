@@ -1,0 +1,114 @@
+{
+  "series": "Machine Learning and Artificial Intelligence Methods",
+  "phase": 2,
+  "topic": "Regression algorithms",
+  "dataset": {
+    "name": "Mobile Robot Energy Consumption",
+    "sample_count": 1800,
+    "input_feature_count": 9,
+    "target": "energy_consumption_wh",
+    "missing_value_count": 269
+  },
+  "selected_model_test_metrics": {
+    "selected_model": "Linear Regression",
+    "rmse": 18.193240583221126,
+    "mae": 10.49194803127701,
+    "median_absolute_error": 7.061967900268073,
+    "r2": 0.8242984587450424,
+    "mean_residual": -0.6694135894171763,
+    "residual_std": 18.180920998818173,
+    "maximum_absolute_error": 216.28823793959572,
+    "mape_percent": 32.13934048607507,
+    "adjusted_r2": 0.8176969557499139
+  },
+  "polynomial_complexity_summary": {
+    "best_degree": 5,
+    "best_test_rmse": 5.209284436982323
+  },
+  "cross_validation_mean": {
+    "train_rmse": 18.23559358808141,
+    "validation_rmse": 18.135064448356097,
+    "train_mae": 10.921809857838033,
+    "validation_mae": 10.992867260472467,
+    "train_r2": 0.8297689794651326,
+    "validation_r2": 0.8304379328857495
+  },
+  "residual_diagnostics": {
+    "predicted_absolute_residual_correlation": 0.09509547350649247,
+    "residual_skew_indicator": -4.433406080670435
+  },
+  "algorithm_comparison": [
+    {
+      "model": "Linear Regression",
+      "train_rmse": 18.685822197699615,
+      "validation_rmse": 17.195812665486695,
+      "validation_mae": 11.384666560942726,
+      "validation_median_absolute_error": 8.528426546978679,
+      "validation_r2": 0.8534346897259149,
+      "generalization_gap_rmse": -1.4900095322129197
+    },
+    {
+      "model": "Ridge",
+      "train_rmse": 18.68595968504055,
+      "validation_rmse": 17.200293170694014,
+      "validation_mae": 11.381122886335016,
+      "validation_median_absolute_error": 8.562665793940681,
+      "validation_r2": 0.853358302270303,
+      "generalization_gap_rmse": -1.485666514346537
+    },
+    {
+      "model": "Lasso",
+      "train_rmse": 18.689781785192565,
+      "validation_rmse": 17.22126176288691,
+      "validation_mae": 11.365348583988771,
+      "validation_median_absolute_error": 8.58780967473669,
+      "validation_r2": 0.8530005474123916,
+      "generalization_gap_rmse": -1.468520022305654
+    },
+    {
+      "model": "Huber Robust Regression",
+      "train_rmse": 18.741997453672035,
+      "validation_rmse": 17.295373786304143,
+      "validation_mae": 11.355399578824104,
+      "validation_median_absolute_error": 8.506763219617639,
+      "validation_r2": 0.8517325951324553,
+      "generalization_gap_rmse": -1.4466236673678914
+    },
+    {
+      "model": "Elastic Net",
+      "train_rmse": 18.79831870082386,
+      "validation_rmse": 17.451459087071637,
+      "validation_mae": 11.396618232415905,
+      "validation_median_absolute_error": 8.695200551150506,
+      "validation_r2": 0.8490443862465373,
+      "generalization_gap_rmse": -1.3468596137522226
+    }
+  ],
+  "outlier_robustness": [
+    {
+      "model": "Ordinary Linear Regression",
+      "all_test_rmse": 17.367865000503542,
+      "all_test_mae": 11.155224411337771,
+      "clean_subset_rmse": 13.734872894101512,
+      "clean_subset_mae": 10.214203955364383
+    },
+    {
+      "model": "Huber Robust Regression",
+      "all_test_rmse": 17.363239724235846,
+      "all_test_mae": 11.091756664736911,
+      "clean_subset_rmse": 13.653249705127699,
+      "clean_subset_mae": 10.141849402385313
+    }
+  ],
+  "important_notes": [
+    "Linear regression models a continuous target as a weighted sum of features.",
+    "Polynomial features can represent nonlinear relationships while remaining linear in the learned coefficients.",
+    "Ridge uses L2 regularization to shrink coefficients without usually making them zero.",
+    "Lasso uses L1 regularization and can set some coefficients exactly to zero.",
+    "Elastic Net combines L1 and L2 regularization.",
+    "Huber regression reduces the influence of large residuals and is useful when outliers exist.",
+    "RMSE penalizes large errors more strongly than MAE, while R2 measures improvement relative to predicting the target mean.",
+    "Residual plots are required because one summary metric cannot reveal nonlinearity, heteroscedasticity, bias, or outliers.",
+    "The final test set must remain separate from model and hyperparameter selection."
+  ]
+}
